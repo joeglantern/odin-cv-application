@@ -1,0 +1,71 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.field label,
+.field .label-text {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.control {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 9px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  padding: 0 12px;
+  font: 400 17px/1.4 Archivo, system-ui, sans-serif;
+  color: var(--ink);
+}
+
+textarea.control {
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.control:disabled {
+  background: #ececea;
+  color: var(--ink-3);
+}
+
+.control.bad {
+  border: 2px solid var(--bad);
+}
+
+.field .error {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--bad);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: -6px 0 4px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.control.still {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  background: #ececea;
+  border-color: transparent;
+  color: var(--ink-2);
+}

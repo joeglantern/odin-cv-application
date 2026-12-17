@@ -1,0 +1,171 @@
+.tape-block {
+  margin: 32px 0 0;
+}
+
+.tape {
+  position: relative;
+  padding-right: 46px;
+}
+
+.band {
+  position: relative;
+  height: 34px;
+  background: var(--tape);
+  border-radius: 3px 0 0 3px;
+}
+
+
+.tick {
+  position: absolute;
+  top: 0;
+  width: 1.5px;
+  height: 14px;
+  background: var(--ink);
+}
+
+.year {
+  position: absolute;
+  top: 15px;
+  font-size: 13px;
+  font-weight: 500;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.year .short {
+  display: none;
+}
+
+.case {
+  position: absolute;
+  right: 0;
+  top: -6px;
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bars {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0 0;
+  position: relative;
+}
+
+.bar-row {
+  position: relative;
+  height: 30px;
+  margin-bottom: 8px;
+}
+
+.bar-row.labelled {
+  height: 52px;
+}
+
+.labelled .bar {
+  top: 22px;
+}
+
+.above {
+  position: absolute;
+  top: 0;
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  height: 30px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.bar {
+  border-radius: 4px;
+  padding: 0 8px;
+  overflow: hidden;
+  animation: grow 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.bar.work {
+  background: var(--ink);
+  color: #fff;
+}
+
+.bar.study {
+  background: #fff;
+  border: 2px solid var(--ink);
+}
+
+.bar.editing {
+  background: #fff;
+  color: var(--ink);
+  border: 2px dashed var(--ink);
+}
+
+.tape-note {
+  font-size: 14px;
+  color: var(--ink-3);
+  margin-top: 6px;
+}
+
+/* The bar draws from its start date to its end date, the way the time passed. */
+@keyframes grow {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (max-width: 560px) {
+  .year {
+    font-size: 12px;
+  }
+  .year .full {
+    display: none;
+  }
+  .year .short {
+    display: inline;
+  }
+  .bar,
+  .above {
+    font-size: 12px;
+  }
+  .bar {
+    padding: 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}
+
+@media print {
+  .bar {
+    animation: none;
+  }
+  .band,
+  .bar.work,
+  .case {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
