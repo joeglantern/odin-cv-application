@@ -16,6 +16,8 @@ const securityPolicy = {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Served from GitHub Pages under the repo's name.
+  base: '/odin-cv-application/',
   plugins: [react(), securityPolicy],
   test: {
     environment: 'jsdom',
