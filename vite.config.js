@@ -5,7 +5,8 @@ import { defineConfig } from 'vite'
 // It is added only to the build, because the dev server needs inline scripts.
 const CSP =
   "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
-  "font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'"
+  "font-src https://fonts.gstatic.com; script-src 'self' https://static.cloudflareinsights.com; " +
+  "connect-src 'self' https://cloudflareinsights.com; form-action 'none'; base-uri 'none'"
 
 const securityPolicy = {
   name: 'security-policy',
